@@ -58,7 +58,7 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
 
 ## Node Metadata
 
-* `node_metadata_version` (int): Always 1 before format version 28, always 2 since. **This is undocumented in Luanti's docs, but if this is 0 then the following node metadata values are not included. mtanvil will still return an empty list.**
+* `node_metadata_version` (int): Always 1 before format version 28, always 2 since. (If this is 0 then the following node metadata values are not included. mtanvil will still return an empty list.)
 
 * `node_metadata` (list):
   * `position` (int): Position of the relevant node in `node_data`.
