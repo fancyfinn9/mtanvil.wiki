@@ -2,9 +2,9 @@ Each `MapBlock` has a dictionary in `self.data` with the parsed data of the MapB
 
 The data is parsed from the raw binary data of the MapBlock. Please consult Luanti's [MapBlock Serialization Format](https://github.com/luanti-org/luanti/blob/master/doc/world_format.md#mapblock-serialization-format) for the binary data's documentation.
 
-Some unnecessary values that exist in the raw binary data but are obsolete in this format (such as name lengths) or are dangerous to expose (such as fixed version numbers) have been removed.
+Some unnecessary values that exist in the raw binary data but are obsolete in this format (such as name lengths) or are potentially dangerous to expose (such as fixed version numbers) have been removed.
 
-***
+**In general, you should not touch anything if you are not aware of the implications that modifying it may cause. If you are unsure, use mtanvil's helper functions or read the page linked above.**
 
 ## General values
 
@@ -42,5 +42,37 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
     * `id` (int): The ID in the node data that is used to represent this node.
     * `name` (string): The node name (eg "default:goldblock").
 
+## Node Data
 
+* `content_width` (int): Number of bytes in the content (`param0`) fields of nodes. Always 1 before format version 24, always 2 since.
 
+* `params_width` (int): Number of bytes used for parameters (`param1` and `param2`) per node. Always 2.
+
+* `node_data` (list): List of all nodes and their params. The location of a node in the list is `(z*16*16 + y*16 + x)`.
+  * foreach node:
+    * `param0` (int): The mapping ID of the node.
+    * `param1` (int)
+    * `param2` (int)
+
+## Node Metadata
+
+* `node_metadata_version` (int): Always 1 before format version 28, always 2 since. **This is undocumented in Luanti's docs, but if this is 0 then the following node metadata values are not included. mtanvil will still return an empty list.**
+
+* `node_metadata` (list):
+  * `position` (int): Position of the relevant node in `node_data`.
+  * `vars` (dict): Dictionary of all vars in the node metadata.
+    * foreach var:
+      * `key` (str)
+      * `value` (str)
+      * `is_private` (bool)
+  * `serialized_inventory`: NOT IMPLEMENTED YET DUE TO THE LACK OF DOCUMENTATION
+
+## Static Objects
+
+* `static_object_version` (int): Always 0
+
+* `static_objects` (list): List of static objects
+  * foreach static_object:
+    * `type` (int): Object type ID
+    *
+  
