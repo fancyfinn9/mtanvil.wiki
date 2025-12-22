@@ -24,6 +24,10 @@ A `World` contains a connection to the world file which provides it with the lat
   * `data` should be serialized and compressed binary data
   * **You should ensure that the world is currently not in use by Luanti before writing to it**
 
+* `close()`
+  * Closes the database connection
+  * **It is recommended that you run this once you're finished with the `World`**
+
 # `MapBlock`
 
 A `MapBlock` contains raw and parsed data from a MapBlock in a Luanti world (a 16x16x16 area).
