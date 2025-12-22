@@ -37,10 +37,12 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
 
 ## Name ID Mapping
 
+> Note: mtanvil handles mappings automatically so you should not need to touch this
+
 * `name_id_mappings` (list): List of name ID mappings.
   * foreach mapping:
     * `id` (int): The ID in the node data that is used to represent this node.
-    * `name` (string): The node name (eg "default:goldblock").
+    * `name` (str): The node name (eg "default:goldblock").
 
 ## Node Data
 
@@ -74,5 +76,17 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
 * `static_objects` (list): List of static objects
   * foreach static_object:
     * `type` (int): Object type ID
-    *
+    * `pos_x` (int)
+    * `pos_y` (int)
+    * `pos_z` (int)
+    * `data` (str)
+
+## Node Timers
+
+* `length_of_single_timer` (int): Length of the data of a single timer. Always 10
+* `timers` (list):
+  * foreach timer:
+    * `position` (int): Position of the relevant node in `node_data`
+    * `timeout` (int)
+    * `elapsed` (int)
   
