@@ -1,5 +1,3 @@
-# Utility functions
-
 * `pos_get_mapblock(pos)`
   * Returns a tuplet with the position of the MapBlock that has the world co-ordinates provided
 
