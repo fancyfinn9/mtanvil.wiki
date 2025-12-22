@@ -1,6 +1,72 @@
+In alphabetical order.
+
+> Note: To avoid confusion, `MapBlock` (in monospace) is used to denote the class
+
+# `MapBlock`
+
+Contains raw and parsed data from a MapBlock. A MapBlock is a 16x16x16 area in a Luanti world.
+
+## Attributes
+
+* `data` (dict)
+  * A dictionary of parsed MapBlock data (see [MapBlock dictionary](MapBlock-dictionary))
+
+* `raw` (bytes)
+  * Raw binary data of the MapBlock from the world file
+  * **Do not touch unless you know what you are doing**
+
+## Methods
+
+* `parse([data])`
+  * Returns a MapBlock dictionary of the binary data provided
+  * `data` defaults to `self.raw`
+
+* `serialize([data, compressed])`
+  * Returns the MapBlock dictionary in binary form
+  * `data` defaults to `self.data`
+  * If `compressed` is `True`, will compress the binary data with zstd according to [MapBlock format version 29](https://github.com/luanti-org/luanti/blob/master/doc/world_format.md#mapblock-serialization-format). Defaults to `True`
+
+* `set_node(pos, param0, [param1, param2])`
+  * Sets the node at `pos` to `param0`
+  * Also sets the node's `param1` and `param2`. Both default to `0`
+  * Handles node ID mapping automatically
+  * Returns `self` (so you can chain the method)
+
+# `StaticObject`
+
+Contains raw and parsed data from a static object in a MapBlock. Static objects are persistent freely moving objects in the world.
+
+## Attributes
+
+* `object_type` (int)
+  * This can be one of two values:
+  * `1`: Test object (in which case `data` will be `None`)
+  * `7`: LuaEntity
+
+* `pos` (tuple)
+  * The world position at which the object is
+  * Tuple format: `(pos_x, pos_y, pos_z)`
+
+* `data` (dict)
+  * A dictionary of parsed StaticObject data (see [StaticObject dictionary]())
+
+* `raw` (bytes)
+  * Raw binary data of the StaticObject from the world file
+  * **Do not touch unless you know what you are doing**
+
+## Methods
+
+* `parse([data])`
+  * Returns a StaticObject dictionary of the binary data provided
+  * `data` defaults to `self.raw`
+
+* `serialize([data])`
+  * Returns the StaticObject dictionary in binary form
+  * `data` defaults to `self.data`
+
 # `World`
 
-A `World` contains a connection to the world file which provides it with the latest data.
+Contains a connection to the world file which provides it with the latest data.
 
 ## Methods
 
@@ -27,33 +93,3 @@ A `World` contains a connection to the world file which provides it with the lat
 * `close()`
   * Closes the database connection
   * **It is recommended that you run this once you're finished with the `World`**
-
-# `MapBlock`
-
-A `MapBlock` contains raw and parsed data from a MapBlock in a Luanti world (a 16x16x16 area).
-
-## Attributes
-
-* `data`
-  * A dictionary of parsed MapBlock data (see [MapBlock dictionary]())
-
-* `raw`
-  * Raw binary data of the MapBlock from the world file
-  * **Do not touch unless you know what you are doing**
-
-## Methods
-
-* `parse([data])`
-  * Returns a MapBlock dictionary of the binary data provided
-  * `data` defaults to `self.raw`
-
-* `serialize([data, compressed])`
-  * Returns the MapBlock dictionary in binary form
-  * `data` defaults to `self.data`
-  * If `compressed` is `True`, will compress the binary data with zstd according to [MapBlock format version 29](https://github.com/luanti-org/luanti/blob/master/doc/world_format.md#mapblock-serialization-format). Defaults to `True`
-
-* `set_node(pos, param0, [param1, param2])`
-  * Sets the node at `pos` to `param0`
-  * Also sets the node's `param1` and `param2`. Both default to `0`
-  * Handles node ID mapping automatically
-  * Returns `self` (so you can chain the method)
