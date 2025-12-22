@@ -79,7 +79,7 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
     * `pos_x` (int)
     * `pos_y` (int)
     * `pos_z` (int)
-    * `data` (str)
+    * `data` (bytes): A separate StaticObject class will be created soon to better support this
 
 ## Node Timers
 
