@@ -49,6 +49,7 @@ Contains raw and parsed data from a static object in a MapBlock. Static objects 
 
 * `data` (dict)
   * A dictionary of parsed StaticObject data (see [StaticObject dictionary]())
+  * If `object_type` is `1`, this will be `None`
 
 * `raw` (bytes)
   * Raw binary data of the StaticObject from the world file
@@ -58,10 +59,12 @@ Contains raw and parsed data from a static object in a MapBlock. Static objects 
 
 * `parse([data])`
   * Returns a StaticObject dictionary of the binary data provided
+  * Returns `None` if the data provided is empty
   * `data` defaults to `self.raw`
 
 * `serialize([data])`
   * Returns the StaticObject dictionary in binary form
+  * Returns `None` is the data provided is empty
   * `data` defaults to `self.data`
 
 # `World`
