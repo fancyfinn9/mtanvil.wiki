@@ -62,7 +62,7 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
 
 * `node_metadata` (list):
   * `position` (int): Position of the relevant node in `node_data`.
-  * `vars` (dict): Dictionary of all vars in the node metadata.
+  * `vars` (list): List of all vars in the node metadata.
     * foreach var:
       * `key` (str)
       * `value` (str)
