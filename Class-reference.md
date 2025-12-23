@@ -1,6 +1,6 @@
 In alphabetical order.
 
-> Note: To avoid confusion, `MapBlock` (in monospace) is used to denote the class
+> Note: To avoid confusion, `monospace text` is used to denote a class
 
 # `MapBlock`
 
@@ -31,6 +31,19 @@ Contains raw and parsed data from a MapBlock. A MapBlock is a 16x16x16 area in a
   * Also sets the node's `param1` and `param2`. Both default to `0`
   * Handles node ID mapping automatically
   * Returns `self` (so you can chain the method)
+
+# `Node`
+
+Contains raw and parsed data from a node in a MapBlock.
+
+## Attributes
+
+* `data` (dict)
+  * A dictionary of parsed node data (see [Node dictionary]())
+
+* `raw` (dict)
+  * Raw data of the node
+  * **Do not touch unless you know what you are doing**
 
 # `StaticObject`
 
