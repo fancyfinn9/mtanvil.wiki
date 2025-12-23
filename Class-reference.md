@@ -26,10 +26,9 @@ Contains raw and parsed data from a MapBlock. A MapBlock is a 16x16x16 area in a
   * `data` defaults to `self.data`
   * If `compressed` is `True`, will compress the binary data with zstd according to [MapBlock format version 29](https://github.com/luanti-org/luanti/blob/master/doc/world_format.md#mapblock-serialization-format). Defaults to `True`
 
-* `set_node(pos, param0, [param1, param2])`
-  * Sets the node at `pos` to `param0`
-  * Also sets the node's `param1` and `param2`. Both default to `0`
-  * Handles node ID mapping automatically
+* `set_node(pos, node)`
+  * Sets the node at `pos`
+  * `node` should be a `Node`
   * Returns `self` (so you can chain the method)
 
 # `Node`
@@ -112,9 +111,9 @@ Contains a connection to the world file which provides it with the latest data.
   * Returns a list of tuples with all the MapBlocks present in the world file
   * Tuple format: `(pos_x, pos_y, pos_z, MapBlock)`
 
-* `set_mapblock(pos, data)`
-  * Writes the MapBlock data to the specified position in the world file
-  * `data` should be serialized and compressed binary data
+* `set_mapblock(pos, mapblock)`
+  * Writes the MapBlock to the specified position in the world file
+  * `data` should be a `MapBlock` _or_ serialized and compressed binary data
   * **You should ensure that the world is currently not in use by Luanti before writing to it**
 
 * `close()`
