@@ -45,6 +45,17 @@ Contains raw and parsed data from a node in a MapBlock.
   * Raw data of the node
   * **Do not touch unless you know what you are doing**
 
+## Methods
+
+* `set_name(name)`
+  * Sets the node's name, eg `default:goldblock`
+
+* `set_param1(param1)`
+  * Sets the node's param1
+
+* `set_param2(param2)`
+  * Sets the node's param2
+
 # `StaticObject`
 
 Contains raw and parsed data from a static object in a MapBlock. Static objects are persistent freely moving objects in the world.
