@@ -46,6 +46,10 @@ Some unnecessary values that exist in the raw binary data but are obsolete in th
 
 ## Node Data
 
+* `nodes` (list): List of all the `Node`s in the MapBlock
+
+### Legacy data (will probably be removed in a future release)
+
 * `content_width` (int): Number of bytes in the content (`param0`) fields of nodes. Always 1 before format version 24, always 2 since.
 
 * `params_width` (int): Number of bytes used for parameters (`param1` and `param2`) per node. Always 2.
