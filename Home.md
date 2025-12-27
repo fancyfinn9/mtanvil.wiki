@@ -27,9 +27,16 @@ world = anvil.World.from_file('/path/to/map.sqlite')
 
 mapblock = world.get_mapblock((0,0,0))
 
-mapblock.set_node((0,1,0), "default:goldblock")
+# Option 1: Get an existing node
+node = mapblock.get_node((0,0,0))
 
-world.set_mapblock((0,0,0), mapblock.serialize())
+# Option 2: Create a blank node
+node = anvil.Node()
+node.set_name("default:goldblock")
+
+mapblock.set_node((0,0,0), node)
+
+world.set_mapblock((0,0,0), mapblock)
 
 world.close()
 ```
