@@ -17,9 +17,10 @@ Contains raw and parsed data from a MapBlock. A MapBlock is a 16x16x16 area in a
 
 ## Methods
 
-* `parse([data])`
+* `parse([data, verbose])`
   * Returns a MapBlock dictionary of the binary data provided
   * `data` defaults to `self.raw`
+  * `verbose` defaults to `True`
 
 * `serialize([data, compressed])`
   * Returns the MapBlock dictionary in binary form
@@ -103,9 +104,10 @@ Contains a connection to the world file which provides it with the latest data.
 * `list_mapblocks()`
   * Returns a list of all the MapBlocks present in the world file
 
-* `get_mapblock(pos)`
+* `get_mapblock(pos, [verbose])`
   * Returns the specified `MapBlock`
   * If the MapBlock does not exist, returns `None`
+  * `verbose` defaults to `True`
 
 * `get_all_mapblocks()`
   * Returns a list of tuples with all the MapBlocks present in the world file
